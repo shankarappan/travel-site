@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: atiora-flight-sandbox
+    runtime: node
+    plan: free
+    branch: atiora-public-test
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm exec turbo run build --filter=@travel/web
+    startCommand: pnpm --filter @travel/web exec next start --hostname 0.0.0.0
+    healthCheckPath: /flights
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: PUBLIC_FLIGHT_PREVIEW
+        value: 'true'
+      - key: FLIGHT_SUPPLIER_MODE
+        value: mock
+      - key: FLIGHT_SANDBOX_DIR
+        value: /tmp/atiora-flight-sandbox
