@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     branch: atiora-public-test
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm exec turbo run build --filter=@travel/web
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm exec turbo run build --filter=@travel/web --env-mode=loose
     startCommand: pnpm --filter @travel/web exec next start --hostname 0.0.0.0
     healthCheckPath: /flights
     envVars:
