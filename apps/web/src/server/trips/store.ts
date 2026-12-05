@@ -10,7 +10,15 @@ import {
   type Trip,
 } from '@travel/domain';
 
-const trips = new Map<string, Trip>();
+const globalTripStore = globalThis as typeof globalThis & {
+  __aotearoaTrips?: Map<string, Trip>;
+};
+
+// Next.js evaluates route handlers and server-rendered pages in separate module graphs.
+// Keep the MVP in-memory repository process-wide so a trip created through the API is
+// immediately available to the authenticated page without changing its domain contract.
+const trips = globalTripStore.__aotearoaTrips ?? new Map<string, Trip>();
+globalTripStore.__aotearoaTrips = trips;
 
 export function resetTripStore(): void {
   trips.clear();

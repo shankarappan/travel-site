@@ -60,7 +60,7 @@ export function SignInForm({
       ) : null}
 
       <form onSubmit={onSubmit} className="flex flex-col gap-4">
-        <Field id="email" label="Email" hint="We email a one-time link. No password stored.">
+        <Field id="email" label="Email" hint="We’ll send a secure one-time sign-in link.">
           <Input
             id="email"
             name="email"
@@ -79,8 +79,8 @@ export function SignInForm({
 
       {message ? <p className="text-sm text-[var(--travel-color-ink-soft)]">{message}</p> : null}
       {devLink ? (
-        <p className="break-all text-sm">
-          Dev magic link:{' '}
+        <p className="text-sm">
+          Your local preview link is ready:{' '}
           <a className="font-semibold text-[var(--travel-color-fern)] underline" href={devLink}>
             Continue sign-in
           </a>
@@ -97,7 +97,7 @@ export function SignInForm({
           </Button>
         ) : (
           <Button type="button" variant="secondary" disabled>
-            Google (configure AUTH_GOOGLE_ID/SECRET)
+            Google — coming soon
           </Button>
         )}
         {appleEnabled ? (
@@ -106,7 +106,7 @@ export function SignInForm({
           </Button>
         ) : (
           <Button type="button" variant="secondary" disabled>
-            Apple (configure AUTH_APPLE_ID/SECRET)
+            Apple — coming soon
           </Button>
         )}
       </div>

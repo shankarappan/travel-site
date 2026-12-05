@@ -163,30 +163,45 @@ export function TripEditor({ initialTrip }: { initialTrip: TripView }) {
   }
 
   return (
-    <div className="space-y-8">
-      <form onSubmit={rename} className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <Field id="trip-title" label="Trip name" className="flex-1">
-          <Input
-            id="trip-title"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            required
-          />
-        </Field>
-        <Button type="submit" variant="secondary" disabled={pending}>
-          Rename
-        </Button>
-        <Button type="button" variant="danger" disabled={pending} onClick={removeTrip}>
-          Delete trip
-        </Button>
-      </form>
+    <div className="grid gap-8 lg:grid-cols-[.72fr_1.28fr]">
+      <aside className="h-fit rounded-[1.1rem] bg-[#e8e3da] p-6 sm:p-8">
+        <h2 className="font-[family-name:var(--travel-font-display)] text-3xl font-semibold">
+          Trip details
+        </h2>
+        <form onSubmit={rename} className="mt-6 flex flex-col gap-3">
+          <Field id="trip-title" label="Trip name" className="flex-1">
+            <Input
+              id="trip-title"
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              required
+            />
+          </Field>
+          <Button type="submit" variant="secondary" disabled={pending}>
+            Rename
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            className="text-[var(--travel-color-danger)]"
+            disabled={pending}
+            onClick={removeTrip}
+          >
+            Delete trip
+          </Button>
+        </form>
+        {message ? (
+          <p className="mt-4 text-sm text-[var(--travel-color-ink-soft)]">{message}</p>
+        ) : null}
+      </aside>
 
-      <section>
-        <h2 className="font-[family-name:var(--travel-font-display)] text-xl font-semibold">
+      <section className="rounded-[1.1rem] bg-white p-6 shadow-[var(--travel-elevation-1)] sm:p-8">
+        <p className="eyebrow text-[var(--travel-color-fern)]">Day by day</p>
+        <h2 className="mt-3 font-[family-name:var(--travel-font-display)] text-4xl font-semibold">
           {day?.label ?? 'Day 1'}
         </h2>
-        <p className="mt-1 text-sm text-[var(--travel-color-ink-soft)]">
-          Share/export comes later. Reorder uses confirmed server updates (no optimistic UI).
+        <p className="mt-2 text-sm text-[var(--travel-color-ink-soft)]">
+          Keep the day spacious. Add the places and moments you do not want to miss.
         </p>
 
         {!day || day.items.length === 0 ? (
@@ -200,7 +215,7 @@ export function TripEditor({ initialTrip }: { initialTrip: TripView }) {
             {day.items.map((item, index) => (
               <li
                 key={item.id}
-                className="flex flex-col gap-2 border border-[var(--travel-color-border)] bg-[var(--travel-color-surface-elevated)] p-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 border-b border-black/10 py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <p className="font-semibold text-[var(--travel-color-ink)]">{item.title}</p>
@@ -255,8 +270,6 @@ export function TripEditor({ initialTrip }: { initialTrip: TripView }) {
           </Button>
         </form>
       </section>
-
-      {message ? <p className="text-sm text-[var(--travel-color-ink-soft)]">{message}</p> : null}
     </div>
   );
 }

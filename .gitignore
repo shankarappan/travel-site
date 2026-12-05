@@ -1,4 +1,5 @@
 node_modules
+.pnpm-store/
 dist
 .next
 .turbo
@@ -10,3 +11,4 @@ storybook-static
 *.log
 .DS_Store
 tsconfig.tsbuildinfo
+.flight-sandbox/

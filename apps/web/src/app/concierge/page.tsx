@@ -2,21 +2,24 @@ import type { Metadata } from 'next';
 import { ConciergeChat } from '../../components/concierge/concierge-chat';
 
 export const metadata: Metadata = {
-  title: 'AI concierge',
-  description: 'Read-only New Zealand travel concierge using curated content tools.',
+  title: 'Travel concierge',
+  description: 'Shape a New Zealand journey around your people, pace and priorities.',
 };
 
 export default function ConciergePage() {
   return (
-    <div className="mx-auto max-w-[var(--travel-shell-max)] px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="font-[family-name:var(--travel-font-display)] text-3xl font-semibold text-[var(--travel-color-ink)]">
-        AI concierge
-      </h1>
-      <p className="mt-2 mb-8 max-w-2xl text-[var(--travel-color-ink-soft)]">
-        Read-only tools over curated destinations and your saved trips. Live availability is not
-        connected.
-      </p>
-      <ConciergeChat />
+    <div className="bg-[var(--travel-color-ink)] text-white">
+      <div className="mx-auto max-w-[var(--travel-shell-max)] px-5 py-12 sm:px-7 sm:py-16 lg:px-10 lg:py-20">
+        <p className="eyebrow text-[var(--travel-color-tussock)]">Your journey, in conversation</p>
+        <h1 className="editorial-title mt-4 max-w-4xl text-5xl sm:text-7xl">
+          A personal New Zealand travel concierge.
+        </h1>
+        <p className="mt-6 mb-10 max-w-2xl text-base leading-7 text-white/65">
+          Start with a dream, a date or a practical question. Your concierge will help turn it into
+          a thoughtful trip you can keep refining.
+        </p>
+        <ConciergeChat />
+      </div>
     </div>
   );
 }

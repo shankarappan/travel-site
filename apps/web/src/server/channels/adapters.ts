@@ -42,7 +42,7 @@ export function handleWhatsAppInbound(input: {
   appendMessage(thread.id, { direction: 'inbound', body: input.body });
 
   let reply =
-    'Thanks for messaging Aotearoa Trails on WhatsApp. Link your account with a verification code before private booking access.';
+    'Thanks for messaging Atiora Trials on WhatsApp. Link your account with a verification code before private booking access.';
   if (/booking|order/i.test(input.body)) {
     try {
       assertPrivateDataAccess(thread);

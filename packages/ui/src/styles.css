@@ -3,10 +3,7 @@
 .travel-ui {
   color: var(--travel-color-ink);
   font-family: var(--travel-font-body);
-  background:
-    radial-gradient(120% 80% at 10% -10%, rgb(79 154 171 / 18%), transparent 55%),
-    radial-gradient(90% 70% at 100% 0%, rgb(31 107 79 / 12%), transparent 50%),
-    linear-gradient(180deg, var(--travel-color-mist), var(--travel-color-surface));
+  background: var(--travel-color-surface);
   min-height: 100vh;
 }
 
@@ -17,9 +14,20 @@
 }
 
 .travel-ui a {
-  color: inherit;
-  text-decoration-thickness: 0.08em;
+  text-decoration-thickness: 0.06em;
   text-underline-offset: 0.18em;
+}
+
+.travel-ui button,
+.travel-ui input,
+.travel-ui select,
+.travel-ui textarea {
+  font: inherit;
+}
+
+.travel-ui ::selection {
+  background: var(--travel-color-tussock);
+  color: var(--travel-color-ink);
 }
 
 .travel-ui :focus-visible {
@@ -58,6 +66,17 @@
   }
 }
 
+@keyframes travel-drift-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .travel-animate-fade-up {
   animation: travel-fade-up var(--travel-motion-slow) var(--travel-ease) both;
 }
@@ -66,9 +85,17 @@
   animation: travel-reveal calc(var(--travel-motion-slow) + 120ms) var(--travel-ease) both;
 }
 
+.travel-drift-in {
+  animation: travel-drift-in 700ms var(--travel-ease) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .travel-animate-fade-up,
   .travel-animate-reveal {
+    animation: none;
+  }
+
+  .travel-drift-in {
     animation: none;
   }
 }

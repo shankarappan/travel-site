@@ -22,20 +22,19 @@ export default async function AccountPage() {
         Account
       </h1>
       <p className="mt-2 mb-8 text-[var(--travel-color-ink-soft)]">
-        Signed in as {session.user.email ?? 'traveller'} · internal ID {session.user.id}
+        Signed in as {session.user.email ?? 'traveller'}
       </p>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <h2 className="text-lg font-semibold">Roles</h2>
+          <h2 className="text-lg font-semibold">Your travel profile</h2>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[var(--travel-color-ink-soft)]">
-            {(session.user.roles ?? ['customer']).map((role) => (
-              <li key={role}>{role}</li>
-            ))}
+            <li>Saved trips and personal preferences</li>
+            <li>Secure sign-in across your journeys</li>
           </ul>
         </Card>
         <Card>
-          <h2 className="text-lg font-semibold">Linked identities</h2>
+          <h2 className="text-lg font-semibold">Ways to sign in</h2>
           {account?.identities.length ? (
             <ul className="mt-3 space-y-2 text-sm text-[var(--travel-color-ink-soft)]">
               {account.identities.map((identity) => (
@@ -50,7 +49,7 @@ export default async function AccountPage() {
             </ul>
           ) : (
             <p className="mt-3 text-sm text-[var(--travel-color-ink-soft)]">
-              Identity details will appear after the next sign-in against a durable store.
+              Your email sign-in is ready. Google and Apple can be added later.
             </p>
           )}
         </Card>

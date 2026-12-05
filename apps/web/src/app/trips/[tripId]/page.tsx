@@ -31,7 +31,7 @@ export default async function TripDetailPage({ params }: PageProps) {
   try {
     const trip = getTripForUser(tripId, session.user.id);
     return (
-      <div className="mx-auto max-w-[var(--travel-shell-max)] px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-[var(--travel-shell-max)] px-5 py-12 sm:px-7 sm:py-16 lg:px-10 lg:py-20">
         <p className="mb-4 text-sm">
           <a
             href="/trips"
@@ -40,10 +40,12 @@ export default async function TripDetailPage({ params }: PageProps) {
             All trips
           </a>
         </p>
-        <h1 className="font-[family-name:var(--travel-font-display)] text-3xl font-semibold text-[var(--travel-color-ink)]">
-          {trip.title}
-        </h1>
-        <div className="mt-8">
+        <p className="eyebrow text-[var(--travel-color-fern)]">Your itinerary</p>
+        <h1 className="editorial-title mt-4 text-6xl sm:text-7xl">{trip.title}</h1>
+        <p className="mt-5 max-w-xl text-base leading-7 text-[var(--travel-color-ink-soft)]">
+          A day-by-day place for the moments, stays and notes that will shape your journey.
+        </p>
+        <div className="mt-12">
           <TripEditor
             initialTrip={{
               id: trip.id,

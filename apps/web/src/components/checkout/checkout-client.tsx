@@ -45,7 +45,7 @@ export function CheckoutClient() {
       setOrderId(data.order.id);
       setPaymentRef(data.payment.providerRef);
       setStatus(
-        `Quote ready for ${data.order.lines[0]?.propertyName}. Total ${(data.payment.amountMinor / 100).toFixed(2)} ${data.payment.currency}. Cancellation: ${data.order.lines[0]?.cancellationTerms}`,
+        `${data.order.lines[0]?.propertyName} is ready to review. Total ${(data.payment.amountMinor / 100).toFixed(2)} ${data.payment.currency}. Cancellation: ${data.order.lines[0]?.cancellationTerms}`,
       );
     } catch {
       setError('Network error');
@@ -90,7 +90,7 @@ export function CheckoutClient() {
         return;
       }
       setStatus(
-        `Payment succeeded. Booking ${bookingData.order?.status} (${bookingData.order?.providerBookingId ?? 'n/a'}). Confirmation email queued.`,
+        `Payment received. Your stay is ${bookingData.order?.status ?? 'being confirmed'} and a confirmation email is on its way.`,
       );
     } catch {
       setError('Network error during payment/booking');
@@ -106,15 +106,15 @@ export function CheckoutClient() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-[var(--travel-color-ink-soft)]">
-        Checkout reprices before commitment. Card data never touches our servers (hosted/tokenized
-        sandbox).
+        Your stay details are checked again before you commit, so the total and conditions stay
+        clear.
       </p>
       <Button disabled={pending} onClick={startCheckout}>
-        Reprice and create payment session
+        Confirm current total
       </Button>
       {paymentRef ? (
         <Button disabled={pending} variant="secondary" onClick={simulatePaymentSuccess}>
-          Simulate sandbox payment success + book
+          Complete demonstration booking
         </Button>
       ) : null}
       {status ? <p className="text-sm text-[var(--travel-color-ink)]">{status}</p> : null}

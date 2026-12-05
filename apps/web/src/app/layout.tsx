@@ -1,18 +1,15 @@
-import { Bricolage_Grotesque, Figtree } from 'next/font/google';
+import { Manrope } from 'next/font/google';
 import type { Metadata, Viewport } from 'next';
 import type { CSSProperties, ReactNode } from 'react';
 import { PwaRegister } from '../components/pwa-register';
 import { SiteShell } from '../components/site-shell';
 import { auth } from '../server/identity/auth';
+import { flightSandboxEnabled, publicFlightPreview } from '../server/flights/config';
 import './globals.css';
 
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-});
+export const dynamic = 'force-dynamic';
 
-const body = Figtree({
+const body = Manrope({
   subsets: ['latin'],
   variable: '--font-body',
   display: 'swap',
@@ -20,22 +17,22 @@ const body = Figtree({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Aotearoa Trails',
-    template: '%s · Aotearoa Trails',
+    default: 'Atiora Trials',
+    template: '%s · Atiora Trials',
   },
-  description: 'Discover New Zealand with an intelligent travel platform.',
+  description: 'Extraordinary stays, unforgettable places and journeys shaped around you.',
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     capable: true,
-    title: 'Aotearoa Trails',
+    title: 'Atiora Trials',
     statusBarStyle: 'default',
   },
   icons: {
     icon: [
-      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/atiora-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/atiora-512.png', sizes: '512x512', type: 'image/png' },
     ],
-    apple: [{ url: '/icon-192.png', sizes: '192x192', type: 'image/png' }],
+    apple: [{ url: '/atiora-192.png', sizes: '192x192', type: 'image/png' }],
   },
 };
 
@@ -46,17 +43,23 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const session = await auth();
+  const session = publicFlightPreview() ? null : await auth();
   const fontVars = {
-    '--travel-font-display': 'var(--font-display), sans-serif',
-    '--travel-font-body': 'var(--font-body), sans-serif',
+    '--travel-font-display': 'var(--font-body), system-ui, sans-serif',
+    '--travel-font-body': 'var(--font-body), system-ui, sans-serif',
   } as CSSProperties;
 
   return (
-    <html lang="en-NZ" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-NZ" className={body.variable}>
       <body style={fontVars}>
         <PwaRegister />
-        <SiteShell signedIn={Boolean(session?.user)}>{children}</SiteShell>
+        <SiteShell
+          signedIn={Boolean(session?.user)}
+          showFlightTrial={flightSandboxEnabled()}
+          preview={publicFlightPreview()}
+        >
+          {children}
+        </SiteShell>
       </body>
     </html>
   );

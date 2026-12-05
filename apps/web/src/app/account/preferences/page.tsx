@@ -33,12 +33,12 @@ export default async function PreferencesPage() {
         Communication preferences
       </h1>
       <p className="mt-2 mb-8 max-w-2xl text-[var(--travel-color-ink-soft)]">
-        Choose marketing channels separately from transactional booking messages. Withdrawal is
-        recorded in an append-only consent ledger.
+        Choose the inspiration you would like to receive. Essential trip and account messages are
+        always kept separate.
       </p>
       <ConsentPreferencesForm initial={initial} />
       <p className="mt-8 text-sm text-[var(--travel-color-ink-soft)]">
-        One-click marketing email unsubscribe (dev token):{' '}
+        Prefer a one-click email option?{' '}
         <a className="underline" href={`/unsubscribe?token=${marketingToken}`}>
           Unsubscribe from marketing email
         </a>
